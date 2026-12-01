@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b2b">
+<title>La Navidad de ALEX · 24 días</title>
+<style>
+:root{--red:#8f2028;--red2:#b6383c;--green:#173b2b;--green2:#24543d;--gold:#d8b45d;--cream:#fff8e9;--ink:#30251e}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at top,#31583f 0,#173b2b 48%,#10291f 100%);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:35px 35px}
+header{text-align:center;padding:38px 16px 18px}.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(34px,7vw,65px);font-weight:normal;margin:12px 0 8px;text-shadow:0 3px 18px #0008}h1 span{color:var(--gold);font-style:italic}
+.subtitle{font-size:16px;color:#f5e8ca;max-width:620px;margin:0 auto;line-height:1.6}
+.garland{color:var(--gold);letter-spacing:9px;font-size:20px;margin:15px}
+.wrap{max-width:1050px;margin:auto;padding:14px 18px 55px}
+.progressbox{max-width:520px;margin:0 auto 25px;text-align:center;font:12px Arial,sans-serif;color:#f2dfb6}
+.track{height:7px;background:#ffffff26;border-radius:20px;overflow:hidden;margin-top:9px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff0ad);transition:width .5s}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.door{position:relative;min-height:138px;border:1px solid #d8b45d88;border-radius:12px;background:linear-gradient(145deg,#a52c33,#6e1721);box-shadow:0 7px 15px #0004,inset 0 0 0 4px #ffffff0b;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.2s;color:#fff4d9}
+.door:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 12px 22px #0006}.door:disabled{cursor:not-allowed;filter:grayscale(.45);opacity:.63}
+.door:nth-child(3n){background:linear-gradient(145deg,#326548,#173b2b)}.door:nth-child(5n){background:linear-gradient(145deg,#b18a3d,#75531c)}
+.num{font-size:36px;color:#ffe7a4}.door small{font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-top:5px}.lock{font-size:17px;margin-top:6px;color:#f4d98d}
+footer{text-align:center;color:#e5d3aa;font:12px Arial,sans-serif;padding:22px}
+.modal{display:none;position:fixed;inset:0;background:#07170fe8;z-index:5;overflow:auto;padding:20px;align-items:center;justify-content:center}.modal.show{display:flex}
+.panel{width:min(590px,100%);background:var(--cream);color:var(--ink);border:3px solid var(--gold);border-radius:16px;padding:26px;box-shadow:0 25px 70px #0009;position:relative}
+.close{position:absolute;right:13px;top:10px;border:0;background:transparent;font-size:25px;cursor:pointer;color:#765}.tag{font:11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--red);font-weight:bold}
+.panel h2{font-size:30px;font-weight:normal;margin:8px 0 15px;color:var(--green)}.challenge{line-height:1.65;font-size:17px;white-space:pre-line}
+.answer{display:flex;gap:8px;margin:18px 0 8px}.answer input{min-width:0;flex:1;padding:13px;border:1px solid #bcae91;border-radius:8px;font-size:16px;background:white;color:#211}
+button.action{border:0;border-radius:8px;background:var(--red);color:white;padding:12px 17px;font-weight:bold;cursor:pointer}button.action:hover{background:#68151c}
+.hint{background:#f1e7d2;border-left:3px solid var(--gold);padding:10px 12px;margin-top:14px;font-size:14px;display:none}
+.feedback{min-height:22px;font:13px Arial,sans-serif;color:var(--red);font-weight:bold}
+.reward{display:none;border-top:1px solid #d9c99e;margin-top:20px;padding-top:18px}.reward h3{color:var(--red);font-size:25px;font-weight:normal;margin:0 0 10px}.reward p{line-height:1.65;white-space:pre-line}
+.reward img,.reward video{max-width:100%;border-radius:10px;margin-top:10px}.reward audio{width:100%;margin-top:10px}
+.secret{font-style:italic;color:#6b4d22}.tiny{font:11px Arial,sans-serif;color:#766;margin-top:16px}
+@media(max-width:620px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}.door{min-height:112px}.num{font-size:30px}.panel{padding:22px 18px}.answer{flex-direction:column}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<header>
+ <div class="eyebrow">Una sorpresa cada día · 1—24 de diciembre</div>
+ <div class="garland">✦ ❄ ✦ ❄ ✦</div>
+ <h1>La Navidad de <span>ALEX</span></h1>
+ <p class="subtitle">24 días, 24 desafíos y un montón de razones por las que eres mi persona favorita.<br>¿Preparado para ganarte cada sorpresa?</p>
+</header>
+<main class="wrap">
+ <div class="progressbox"><div id="progressText">0 de 24 sorpresas descubiertas</div><div class="track"><div class="fill" id="progressFill"></div></div></div>
+ <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
+</main>
+<footer>Hecho con amor, un poquito de misterio y mucha Navidad. ✨</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+ <div class="panel">
+  <button class="close" id="close" aria-label="Cerrar">×</button>
+  <div class="tag" id="dayTag">DÍA 1 · EL DESAFÍO</div>
+  <h2 id="challengeTitle">Un reto para ti</h2>
+  <div class="challenge" id="challengeText"></div>
+  <div class="answer"><input id="answer" autocomplete="off" placeholder="Escribe tu respuesta…" aria-label="Tu respuesta"><button class="action" id="check">Comprobar</button></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <button class="action" id="hintBtn" style="background:#80652d">Necesito una pista</button>
+  <div class="hint" id="hint"></div>
+  <section class="reward" id="reward"><h3>¡Lo has conseguido, ALEX! 🎁</h3><div id="rewardContent"></div></section>
+  <div class="tiny">Consejo: piensa con calma. Algunas respuestas requieren fijarse en cada palabra.</div>
+ </div>
+</div>
+<script>
+/* PERSONALIZA AQUÍ: cambia los textos y añade tus archivos en la carpeta assets.
+   Ejemplo foto: media:{type:"image",src:"assets/foto-01.jpg"}
+   Vídeo: {type:"video",src:"assets/video-04.mp4"}  Audio: {type:"audio",src:"assets/audio-08.mp3"}
+   Canción/enlace: {type:"link",src:"https://...",label:"Escucha nuestra canción"}
+*/
+const surprises = [
+ {type:"letter",title:"La primera de muchas",text:"ALEX, empieza diciembre y quería recordarte algo: haces que hasta los días normales tengan algo especial. Gracias por ser mi lugar favorito. ❤️"},
+ {type:"photo",title:"Un recuerdo nuestro",text:"Esta casilla está reservada para una foto que me encanta de nosotros. Añade tu imagen en assets/foto-02.jpg.",media:{type:"image",src:"assets/foto-02.jpg"}},
+ {type:"song",title:"Nuestra banda sonora",text:"Una canción que me recuerda a ti. Pega aquí el enlace a Spotify o YouTube.",media:{type:"link",src:"https://open.spotify.com/",label:"Abrir nuestra canción"}},
+ {type:"video",title:"Un mensaje en movimiento",text:"Un vídeo cortito para ti. Añade el archivo assets/video-04.mp4.",media:{type:"video",src:"assets/video-04.mp4"}},
+ {type:"coupon",title:"Vale por una cita",text:"🎟️ VALE POR: una cita organizada por mí. Tú solo tienes que venir, dejarte sorprender y darme la mano. Canjeable cuando quieras."},
+ {type:"letter",title:"Lo que más admiro de ti",text:"Hoy toca una carta: escribe aquí tres cosas que admires de ALEX y un recuerdo en el que te sintieras especialmente orgullosa de él."},
+ {type:"clue",title:"Una pista misteriosa",text:"Pista para un regalo físico: «No soy un abrazo, pero puedo envolverte; no soy un recuerdo, pero quiero acompañarte». Sustituye este texto por una pista real de tu regalo."},
+ {type:"audio",title:"Escucha mi voz",text:"He grabado algo para ti. Añade tu audio como assets/audio-08.mp3.",media:{type:"audio",src:"assets/audio-08.mp3"}},
+ {type:"photo",title:"Ese día contigo",text:"Una foto especial de los dos. Añade assets/foto-09.jpg.",media:{type:"image",src:"assets/foto-09.jpg"}},
+ {type:"coupon",title:"Plan sorpresa",text:"🎟️ VALE POR: una tarde de plan sorpresa. Incluye paseo, algo rico y cero prisas."},
+ {type:"letter",title:"Mi pequeño manifiesto",text:"Si tuviera que elegir otra vez a mi compañero de aventuras, volvería a elegirte. Gracias por construir tantos momentos bonitos conmigo."},
+ {type:"song",title:"Una canción para nosotros",text:"Añade aquí otra canción que tenga significado para los dos.",media:{type:"link",src:"https://www.youtube.com/",label:"Reproducir nuestra canción"}},
+ {type:"clue",title:"El regalo se acerca",text:"Pista: piensa en algo que ALEX haya mencionado, deseado o necesitado. Escribe aquí una pista que le acerque al regalo sin revelarlo."},
+ {type:"photo",title:"Nuestro rincón feliz",text:"Añade una foto de un lugar especial para los dos: assets/foto-14.jpg.",media:{type:"image",src:"assets/foto-14.jpg"}},
+ {type:"coupon",title:"Tú eliges",text:"🎟️ VALE POR: una cita elegida por ti. Yo me encargo de organizarla."},
+ {type:"letter",title:"Una promesa",text:"Prometo seguir buscando motivos para reír contigo, escucharte y crear recuerdos. No solo en Navidad."},
+ {type:"video",title:"Un ratito conmigo",text:"Añade un vídeo personal: assets/video-17.mp4.",media:{type:"video",src:"assets/video-17.mp4"}},
+ {type:"clue",title:"Código del tesoro",text:"Pista para el siguiente regalo: esconde aquí una adivinanza sobre el objeto, el lugar o la experiencia que has preparado."},
+ {type:"audio",title:"Un susurro navideño",text:"Añade una nota de voz: assets/audio-19.mp3.",media:{type:"audio",src:"assets/audio-19.mp3"}},
+ {type:"photo",title:"Mi foto favorita",text:"Añade esa foto que siempre te hace sonreír: assets/foto-20.jpg.",media:{type:"image",src:"assets/foto-20.jpg"}},
+ {type:"coupon",title:"Una noche especial",text:"🎟️ VALE POR: una noche de película, cena rica y abrazo largo. Tú pones la compañía; yo, el plan."},
+ {type:"letter",title:"Casi Navidad",text:"Ya casi llegamos. Ojalá nunca nos falten las ganas de sorprendernos y cuidarnos. Eres un regalo en mi vida."},
+ {type:"clue",title:"La última pista",text:"Última pista antes de mañana: piensa en todas las pequeñas señales que te he ido dejando. Tu regalo final está más cerca de lo que crees…"},
+ {type:"final",title:"Feliz Navidad, ALEX",text:"Has llegado al día 24. Mi regalo favorito no cabe en una caja: son todos los días que todavía nos quedan por compartir. Te quiero. ❤️"}
+];
+
+const puzzles = [
+ ["El código del reno","Un candado usa un código de 3 cifras. La segunda cifra es el doble de la primera. La tercera es la suma de las dos primeras. Las tres cifras suman 9. ¿Cuál es el código?","123","Prueba con la primera cifra como x y expresa las otras dos en función de x."],
+ ["La palabra escondida","Ordena estas letras para descubrir una palabra navideña: R A G E L O. Después escribe la palabra en minúsculas.","regalo","Es algo que se entrega con cariño."],
+ ["Los tres interruptores","Fuera de una habitación cerrada hay 3 interruptores. Dentro hay una bombilla tradicional que se calienta. Solo puedes entrar una vez. ¿Cómo averiguas qué interruptor la enciende? Responde explicando el método en una frase.","enciende uno unos minutos y apágalo; enciende otro y entra; si está encendida es el segundo, si está apagada y caliente es el primero, si está apagada y fría es el tercero","La bombilla puede darte información incluso cuando está apagada."],
+ ["El mensaje César","Descifra el mensaje usando un desplazamiento de 3 letras hacia atrás: WH TXLHUR. Escribe la frase sin signos.","te quiero","Cada letra del mensaje está tres posiciones después de la original."],
+ ["La carrera","En una carrera adelantas a la persona que va segunda. ¿En qué posición quedas? Escribe solo el número.","2","No adelantas a quien va primero."],
+ ["La secuencia","Completa la serie: 2, 6, 12, 20, 30, __. Escribe el siguiente número.","42","Las diferencias entre términos también forman una secuencia."],
+ ["Los sombreros","Tres duendes llevan sombrero rojo o verde. Cada uno ve los otros dos, pero no el suyo. Saben que hay al menos un sombrero rojo. Tras un silencio, uno afirma: «Ya sé el color del mío». ¿Qué condición adicional hace falta para que pueda deducirlo? Responde: 'los otros dos son verdes' o 'veo dos rojos'.","veo dos rojos","Si viera dos verdes, no podría concluirlo con la información dada; piensa en qué observación sería concluyente."],
+ ["Anagrama exprés","Con las letras de «NAVIDAD» forma una palabra de 7 letras que signifique lo mismo en inglés que «vacaciones» no sirve: busca una palabra española usando todas las letras una vez.","navidad","La respuesta está en el propio conjunto: ¿hay otra palabra común? (Este reto es de atención: escribe NAVIDAD)."],
+ ["Las edades","Una madre tiene 4 veces la edad de su hija. Dentro de 12 años tendrá el doble. ¿Cuántos años tiene ahora la hija?","6","Plantea m=4h y m+12=2(h+12)."],
+ ["El intruso","¿Qué número no pertenece? 16, 25, 36, 49, 63, 81. Escribe el número.","63","Todos los demás son cuadrados perfectos."],
+ ["El reloj","Un reloj tarda 5 segundos en dar 6 campanadas. ¿Cuánto tarda en dar 12 campanadas, al mismo ritmo? Responde en segundos.","11","Cuenta los intervalos entre campanadas, no las campanadas."],
+ ["La palabra al revés","Lee al revés estas letras: O R O. ¿Qué palabra aparece? Escríbela en mayúsculas.","ORO","Es un metal precioso."],
+ ["Las cajas","Hay tres cajas etiquetadas MANZANAS, NARANJAS y MIXTA. Todas las etiquetas están mal. Puedes sacar una sola fruta de una caja sin mirar dentro. ¿De qué caja debes sacar para identificar correctamente las tres?","mixta","Como todas las etiquetas son incorrectas, empieza por la que dice que mezcla."],
+ ["El número secreto","Soy un número de dos cifras. La suma de mis cifras es 9. Si inviertes mis cifras, el número aumenta 27. ¿Qué número soy?","36","Si el número es 10a+b, el invertido es 10b+a."],
+ ["La lógica de los días","Si anteayer fue el día anterior al jueves, ¿qué día será pasado mañana? Escribe el día en minúsculas.","domingo","Anteayer fue miércoles; hoy es viernes."],
+ ["El patrón","Completa: 1, 1, 2, 3, 5, 8, __, __. Escribe los dos números separados por un espacio.","13 21","Cada término es la suma de los dos anteriores."],
+ ["El acertijo del silencio","Cuanto más quitas de mí, más grande me hago. ¿Qué soy?","agujero","No es algo que puedas guardar en una caja."],
+ ["Las monedas","Tienes 8 monedas aparentemente iguales y una pesa más. Con una balanza de dos platos, ¿cuál es el mínimo número de pesadas para encontrarla? Escribe el número.","2","Divide las monedas en tres grupos lo más equilibrados posible."],
+ ["El mensaje numérico","Usa A=1, B=2… Z=26. Descifra: 3-1-19-1. Escribe la palabra en español.","casa","Convierte cada número en su letra correspondiente."],
+ ["La habitación","Entras en una habitación oscura con una cerilla. Hay una vela, una lámpara de aceite y una chimenea. ¿Qué enciendes primero?","cerilla","Antes de encender cualquier otra cosa necesitas algo."],
+ ["El puente","Cuatro personas cruzan un puente de noche con una linterna. Tardan 1, 2, 7 y 10 minutos. Solo pueden cruzar dos a la vez y la linterna debe ir con ellos. ¿Tiempo mínimo total?","17","Los más rápidos deben hacer de mensajeros; evita que los lentos hagan viajes extra."],
+ ["La palabra","¿Qué aparece una vez en «minuto», dos veces en «momento» y ninguna en «cien años»? Escribe una letra.","m","Fíjate en las letras, no en el significado."],
+ ["El número final","Encuentra el número: es mayor que 20 y menor que 40; divisible por 3 y por 4; y la suma de sus cifras es 9.","36","Busca múltiplos comunes de 3 y 4 en ese intervalo."],
+ ["La última llave","Un padre y su hijo suman 66 años. El padre tiene iy edad que es la edad del hijo con las cifras invertidas. El hijo tiene menos de 20 años y el padre más de 40. ¿Qué edades tienen? Escribe hijo-padre.","15-51","Las cifras se intercambian y las edades suman 66."]
+];
+// Reto 8 y algunos enigmas admiten respuestas alternativas; se conserva una respuesta clara para que la web sea autocorregible.
+const today = new Date();
+const year = Number(new URLSearchParams(location.search).get("year")) || 2026;
+const preview = new URLSearchParams(location.search).get("preview")==="1";
+const solvedKey="alex_advent_solved_"+year;
+let solved=JSON.parse(localStorage.getItem(solvedKey)||"[]"), current=1;
+const $=id=>document.getElementById(id);
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!,.;:]/g,"").replace(/\s+/g," ").trim()}
+function unlocked(day){return preview || (today.getFullYear()>year || (today.getFullYear()===year && today.getMonth()===11 && today.getDate()>=day))}
+function render(){
+ const cal=$("calendar");cal.innerHTML="";
+ for(let d=1;d<=24;d++){
+  const b=document.createElement("button");b.className="door";b.disabled=!unlocked(d);
+  const done=solved.includes(d);b.innerHTML=`<span class="num">${String(d).padStart(2,"0")}</span><small>${done?"Descubierto":unlocked(d)?"Abrir desafío":"Aún no"}</small><span class="lock">${done?"✦":unlocked(d)?"❄":"🔒"}</span>`;
+  b.addEventListener("click",()=>openDay(d));cal.appendChild(b);
+ }
+ $("progressText").textContent=`${solved.length} de 24 sorpresas descubiertas`;
+ $("progressFill").style.width=(solved.length/24*100)+"%";
+}
+function openDay(d){
+ current=d;const p=puzzles[d-1],s=surprises[d-1];$("dayTag").textContent=`DÍA ${d} · EL DESAFÍO`;$("challengeTitle").textContent=p[0];$("challengeText").textContent=p[1];
+ $("answer").value="";$("feedback").textContent="";$("hint").textContent=p[3];$("hint").style.display="none";$("hintBtn").style.display=solved.includes(d)?"none":"inline-block";
+ $("answer").style.display=solved.includes(d)?"none":"block";$("check").style.display=solved.includes(d)?"none":"inline-block";
+ $("reward").style.display=solved.includes(d)?"block":"none";if(solved.includes(d))showReward(s);
+ $("modal").classList.add("show");
+}
+function showReward(s){
+ const c=$("rewardContent");c.innerHTML="";
+ const p=document.createElement("p");p.textContent=s.text;c.appendChild(p);
+ if(s.media){
+  let el;
+  if(s.media.type==="image"){el=document.createElement("img");el.alt="Recuerdo especial";el.src=s.media.src}
+  if(s.media.type==="video"){el=document.createElement("video");el.controls=true;el.src=s.media.src}
+  if(s.media.type==="audio"){el=document.createElement("audio");el.controls=true;el.src=s.media.src}
+  if(s.media.type==="link"){el=document.createElement("p");const a=document.createElement("a");a.href=s.media.src;a.target="_blank";a.rel="noopener";a.textContent=s.media.label||"Abrir enlace";a.style.color="#8f2028";a.style.fontWeight="bold";el.appendChild(a)}
+  if(el){el.onerror=()=>{el.style.display="none"};c.appendChild(el)}
+ }
+}
+function check(){
+ const raw=$("answer").value,expected=puzzles[current-1][2], accepted=expected.split("|");
+ // Respuestas estrictas para evitar soluciones accidentales.
+ if(accepted.some(a=>norm(raw)===norm(a))){
+  if(!solved.includes(current)){solved.push(current);localStorage.setItem(solvedKey,JSON.stringify(solved))}
+  $("feedback").textContent="¡Correcto! La sorpresa es tuya. ❤️";$("reward").style.display="block";showReward(surprises[current-1]);$("answer").style.display="none";$("check").style.display="none";$("hintBtn").style.display="none";render();
+ }else{$("feedback").textContent="Todavía no… ¡vuelve a pensar! Puedes pedir una pista."}
+}
+$("check").addEventListener("click",check);$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("hintBtn").addEventListener("click",()=>{$("hint").style.display="block"});
+$("close").addEventListener("click",()=>$("modal").classList.remove("show"));
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+render();
+</script>
+</body></html>
